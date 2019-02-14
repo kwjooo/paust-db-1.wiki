@@ -1,5 +1,5 @@
-##CLI usage
-###Paust-db-client install
+## CLI usage
+### Paust-db-client install
 paust-db의 put, query, fetch등의 기능을 쉽게 테스트 하기 위한 Client CLI 를 제공함
 
 ```
@@ -23,7 +23,7 @@ Flags:
 Use "paust-db-client [command] --help" for more information about a command.
 ```
 
-###Put data
+### Put data
 paust-db-client put command 를 이용하여 여러 방법으로 데이터를 time series db에 쓸 수 있음
 
 put data 구조는 ```client.InputDataObj``` 를 따름
@@ -90,7 +90,7 @@ Flags:
   -s, --stdin                   Input json data from standard input
 ```
 
-###Query data
+### Query data
 paust-db-client query command 를 이용하여 start, end timestamp 사이에 있는 time series 데이터의 metadata를 가져올 수 있음
 
 flag를 통해 ownerKey, qualifier를 명시하면 특정 ownerKey, qualifier와 일치하는 데이터만 가져 옴
@@ -138,7 +138,7 @@ Flags:
   -q, --qualifier bytesBase64   Base64 encoded data qualifier
 ```
 
-###Fetch Data
+### Fetch Data
 paust-db-client fetch command 를 이용하여 여러 방법으로 time series db의 데이터를 읽을 수 있음
 fetch object 구조는 ```client.InputFetchObj``` 를 따름
 
@@ -194,7 +194,7 @@ Flags:
   -s, --stdin         Input json data from standard input
 ```
 
-##Client Interface
+## Client Interface
 ```go
 // Client는 paust-db와 communicate하는 기본적인 client임
 type Client interface {
@@ -212,7 +212,7 @@ type Client interface {
 }
 ```
 
-###Example
+### Example
 paust-db client API를 사용하기 위해서는 client package를 import해야함
 ```go
 import "github.com/paust-team/paust-db/client"
