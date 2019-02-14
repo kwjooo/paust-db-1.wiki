@@ -4,18 +4,18 @@ Paust DB is a decentralized database platform for timeseries store
 
 ## Installation(Mac OS)
 linux(ubuntu, alpine 등) 지원 예정
-###Install go
+### Install go
 안정성을 위해 1.10.8 설치 추천
 
 https://golang.org/doc/install 
 
-###install rocksdb
+### Install rocksdb
 
-###install paust-db
+### Install paust-db
 
-###install tendermint
+### Install tendermint
 
-###Run
+### Run
 run paust-db
 ```
 $ paust-db master -d $CUSTOMDIR
@@ -28,7 +28,7 @@ $ tendermint node
 ```
 
 
-##Quick start
+## Quick start
 ### Install client cli
 다음 명령어를 통해서 paust-db-client 를 install 하여 local 환경에서 cli 테스트를 할 수 있음 
 
@@ -37,7 +37,7 @@ $ tendermint node
 $ go get github.com/paust-team/paust-db/client/cmd/paust-db-client
 ```
 
-###Put
+### Put
 스트림을 이용한 Json data를 Put 하는 example
 ```
 $ echo '[
@@ -49,7 +49,7 @@ Read json data from STDIN
 put success.
 ```
 
-###Query
+### Query
 time range 사이의 ownerkey가 mnhKcUWnR1iYTm6o4SJ/X0FV67QFIytpLB03EmWM1CY= 이고,
  
 qualifier가 bWVt인 item을 Query하는 example
@@ -59,7 +59,7 @@ query success.
 [{"id":"eyJ0aW1lc3RhbXAiOjE1NDQ3NzI5NjAwNDkxNzcwMDAsInNhbHQiOjIxNX0=","timestamp":1544772960049177000,"ownerKey":"mnhKcUWnR1iYTm6o4SJ/X0FV67QFIytpLB03EmWM1CY=","qualifier":"bWVt"}]
 ```
 
-###Fetch
+### Fetch
 query를 통하여 받은 id인 eyJ0aW1lc3RhbXAiOjE1NDQ3NzI5NjAwNDkxNzcwMDAsInNhbHQiOjIxNX0= 를 이용해 실제 data를 fetch하는 example
 ```
 $ paust-db-client fetch eyJ0aW1lc3RhbXAiOjE1NDQ3NzI5NjAwNDkxNzcwMDAsInNhbHQiOjIxNX0=
@@ -68,13 +68,13 @@ fetch success.
 [{"id":"eyJ0aW1lc3RhbXAiOjE1NDQ3NzI5NjAwNDkxNzcwMDAsInNhbHQiOjIxNX0=","timestamp":1544772960049177000,"data":"ZGVm"}]
 ```
 
-##Clustering
-###Setup
-####Run paust-db
+## Clustering
+### Setup
+#### Run paust-db
 ```
 paust-db master -d $CUSTOMDIR
 ```
-####Network configuration
+#### Network configuration
 validators를 genesis.json에 설정하고, config.toml에 통신을 위한 seeds를 설정함
 ```
 tendermint testnet -v n
@@ -89,7 +89,7 @@ n : validator의 수
 tendermint node
 ```
 
-###Node 추가
+### Node 추가
 non-validator인 node 추가를 위해 초기 설정을 생성한 후 genesis.json 파일과 seeds를 추가하여야 한다.
 ```
 tendermint init --home $CUSTOMDIR
@@ -101,11 +101,11 @@ tendermint init --home $CUSTOMDIR
 tendermint node --p2p.seeds ID@IP:PORT
 ```
 
-##Contributing
+## Contributing
 - Welcome PR
 - Owner 명시(PAUST Inc.) www.paust.io
 
-##License
+## License
 - GNU, MIT 등 라이센스 정해서 기술
 - GPLv3 (Server)
 - LGPL (Client)
